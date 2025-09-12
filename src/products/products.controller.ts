@@ -11,7 +11,6 @@ export class ProductsController {
   @Get() getAll() { return this.svc.findAll(); }
 
   @Post() create(@Req() req, @Body() body: CreateProductDto) {
-    console.log("tenantId: ", req["tenantId"]);
     if(!req["tenantId"]) return { error: 'tenant required' };
 
     body.tenantId = req["tenantId"];

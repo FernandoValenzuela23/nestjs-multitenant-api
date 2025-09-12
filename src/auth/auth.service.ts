@@ -8,7 +8,7 @@ export class AuthService {
     constructor(private jwt: JwtService, private prisma: PrismaService) {}
 
     async validateUser(email: string, password: string): Promise<any> {
-        const user = await this.prisma.user.findFirst({ where: { email } });
+        const user = await this.prisma.client.user.findFirst({ where: { email } });
 
         if(!user) return null;
 

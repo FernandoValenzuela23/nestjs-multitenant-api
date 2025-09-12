@@ -10,10 +10,10 @@ export class UsersService {
   async create(user: CreateUserDto) {
     const hash = await bcrypt.hash(user.password, 10);
     // tenantId auto-injected by Prisma middleware
-    return this.prisma.user.create({ data: { email: user.email, passwordHash: hash, tenantId: user.tenantId }});
+    return this.prisma.client.user.create({ data: { email: user.email, passwordHash: hash, tenantId: user.tenantId }});
   }
 
   async findByEmail(email: string) {
-    return this.prisma.user.findFirst({ where: { email }});
+    return this.prisma.client.user.findFirst({ where: { email }});
   }
 }
