@@ -6,9 +6,9 @@ import { CreateProductDto } from 'src/models/dtos/create-product-dto';
 export class ProductsService {
   constructor(private readonly prisma: PrismaService) {}
   findAll() { // tenant filter injected by Prisma middleware
-    return this.prisma.product.findMany();
+    return this.prisma.client.product.findMany();
   }
   create( dto: CreateProductDto) {
-    return this.prisma.product.create({ data: dto }); // tenantId added automatically
+    return this.prisma.client.product.create({ data: dto }); // tenantId added automatically
   }
 }

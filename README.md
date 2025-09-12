@@ -1,5 +1,5 @@
 <p align="center">
-  NestJS Rest Api
+  NestJS Rest Api with Prisma client Extensions 
 </p>
 
 
@@ -7,12 +7,16 @@
 
 Multitenant Rest API created in NestJS.
 
-Postgresql (Prisma ORM)
+Postgresql (Prisma ORM) extended to inject the tenant value to every query. Just add every model needed to PrismService.  
+
+This is a SuperAdmin user app, so just the super administrator is allowed to create new tenants
 
 ## Project setup
 
 ```bash
 $ npm install
+
+$ npx prisma init
 ```
 
 ## Compile and run the project
@@ -49,7 +53,7 @@ $ npm run test:e2e
 $ npm run test:cov
 ```
 
-## ENV file
+## ENV file structure
 
 ```bash
 DATABASE_URL="postgresql://user:password@localhost:5432/database"

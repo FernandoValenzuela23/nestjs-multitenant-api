@@ -7,10 +7,10 @@ export class TenantsService {
   constructor(private prisma: PrismaService) {}
 
   create(createTenantDto: CreateTenantDto) {
-    return this.prisma.tenant.create({ data: createTenantDto });
+    return this.prisma.client.tenant.create({ data: createTenantDto });
   }
 
   findAll() {
-    return this.prisma.tenant.findMany();
+    return this.prisma.client.tenant.findMany();
   }
 }

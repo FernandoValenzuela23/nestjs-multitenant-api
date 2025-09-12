@@ -9,6 +9,9 @@ import { UsersModule } from './users/users.module';
 import { TenantsModule } from './tenants/tenants.module';
 import { JwtModule } from '@nestjs/jwt';
 import { ProductsModule } from './products/products.module';
+import { ClsModule } from 'nestjs-cls';
+import { ProductsService } from './products/products.service';
+import { UsersService } from './users/users.service';
 
 @Module({
   imports: [
@@ -19,10 +22,18 @@ import { ProductsModule } from './products/products.module';
     AuthModule,
     UsersModule,
     TenantsModule,
-    ProductsModule
+    ProductsModule,
+    ClsModule.forRoot({
+      middleware: { mount: true,
+        setup: (cls, req) => {
+          const tenantId = req.headers['x-tenant-id'];
+          cls.set('tenantId', tenantId);
+        },
+      },
+    }),
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, ProductsService, UsersService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
